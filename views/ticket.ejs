@@ -1,17 +1,12 @@
-<!--prints header-->
 <%- include('partials/header') %>
 
-<!--centre the form-->
 <div class="container">
     <div class="row">
         <div class="offset-md-3 col-md-6">
-            <!--shows the page title-->
             <h1><%= title %></h1>
 
-            <!--sends data to the /tickets page-->
             <form class="form" method="post" action="/tickets">
                 
-                <!--ASK FOR INPUTS-->
                 <div class="form-group">
                     <label for="titleTextField">Issue Title</label>
                     <input type="text" class="form-control" id="titleTextField" placeholder="Enter the issue title" name="title" required>
@@ -37,7 +32,6 @@
                     <textarea type="text" class="form-control" id="descriptionTextField" placeholder="Enter the brief description" name="description" required></textarea>
                 </div>
 
-                <!--submit button-->
                 <button class="btn btn-primary" type="submit">
                     <i class="fas fa-edit"></i> Submit
                 </button>
@@ -46,5 +40,4 @@
     </div>
 </div>
 
-<!--footer-->
 <%- include('partials/footer') %>

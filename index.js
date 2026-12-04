@@ -1,3 +1,6 @@
+require('dotenv').config();
+
+const connectDB = require('./config/db');
 const express = require('express');
 const path = require('path');
 
@@ -18,11 +21,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 //empty list to hold the tickets
 let tickets = [];
 //loads the home page and sends the list of tickets to it
-app.get('/', (req, res) => {
-  res.render('index', {
-    title: 'Home', 
-    tickets: tickets
-  });
+app.get('/', async (req, res) => {
+  const tickets = await Ticket.find().sort({ dateSubmitted: -1 });
+  res.render('index', { title: 'Home', tickets: tickets });
 });
 
 //shows and load the submission form page
@@ -31,22 +32,25 @@ app.get('/tickets/new', (req, res) => {
 });
 
 //runs when the submit buton is clicked
-app.post('/tickets', (req, res) => {
+app.post('/tickets', async(req, res) => {
   //builds a new ticket form
-  let newTicket = new Ticket(
-      req.body.title,
-      req.body.category,
-      req.body.location,
-      req.body.priority,
-      req.body.description
-  );
-  
-  //add the new ticket to the list and sends user to home page
-  tickets.push(newTicket); 
-  res.redirect('/'); 
+  try{
+    await Ticket.create({
+        title: req.body.title,
+        category: req.body.category,
+        location: req.body.location,
+        priority: req.body.priority,
+        description: req.body.description
+  });
+  res.redirect('/');
+  } catch (err) {
+    res.status(400).send('Error creating ticket: ' + err.message);
+  }
 });
 
 
-app.listen(PORT, () => {
-  console.log(`FixIT server running on http://localhost:${PORT}`);
+connectDB().then(() => {
+  app.listen(PORT, () => {
+    console.log(`FixIT server running on http://localhost:${PORT}`);
+  });
 });
