@@ -14,13 +14,18 @@ export class Register {
   email = '';
   password = '';
   errorMessage = signal('');
+  successMessage = signal('');
 
   constructor(private account: Account, private router: Router) {}
 
   onSubmit() {
     this.errorMessage.set('');
+    
     this.account.register(this.name, this.email, this.password).subscribe({
-      next: () => this.router.navigate(['/login']),
+      next: () => {
+  this.successMessage.set('Account created! Redirecting to login...');
+  setTimeout(() => this.router.navigate(['/login']), 1500);
+  },
       error: (err) => this.errorMessage.set(err.error?.message || 'Registration failed.')
     });
   }
