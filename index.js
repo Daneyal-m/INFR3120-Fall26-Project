@@ -3,12 +3,20 @@ require('dotenv').config();
 const connectDB = require('./config/db');
 const express = require('express');
 const path = require('path');
+const cors = require('cors');
 
 //brings in the ticket blueprint
 const Ticket = require('./models/ticket');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+// allow the angular app to access the API (CORS)
+const allowedOrigins = ['http://localhost:4200'];
+if (process.env.CLIENT_URL) {
+  allowedOrigins.push(process.env.CLIENT_URL);
+}
+app.use(cors({origin: allowedOrigins}));
 
 // Set EJS as the templating engine
 app.set('view engine', 'ejs');
@@ -18,8 +26,10 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-//empty list to hold the tickets
-let tickets = [];
+app.use(express.json());
+app.use('/api/auth', require('./routes/auth'));
+
+
 //loads the home page and sends the list of tickets to it
 app.get('/', async (req, res) => {
   const tickets = await Ticket.find().sort({ dateSubmitted: -1 });
