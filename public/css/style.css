@@ -131,6 +131,9 @@ body {
     background-color: #1d4ed8;
 }
 
+
+
+
 /* This will make the website fit in smaller screens */
 @media  (max-width: 768px) {
     .hero {

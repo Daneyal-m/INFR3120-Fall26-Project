@@ -36,28 +36,8 @@ app.get('/', async (req, res) => {
   res.render('index', { title: 'Home', tickets: tickets });
 });
 
-//shows and load the submission form page
-app.get('/tickets/new', (req, res) => {
-  res.render('ticket', { title: 'Submit Ticket' });
-});
-
-//runs when the submit buton is clicked
-app.post('/tickets', async(req, res) => {
-  //builds a new ticket form
-  try{
-    await Ticket.create({
-        title: req.body.title,
-        category: req.body.category,
-        location: req.body.location,
-        priority: req.body.priority,
-        description: req.body.description
-  });
-  res.redirect('/');
-  } catch (err) {
-    res.status(400).send('Error creating ticket: ' + err.message);
-  }
-});
-
+//use the ticket route
+app.use('/tickets', require('./routes/tickets'));
 
 connectDB().then(() => {
   app.listen(PORT, () => {

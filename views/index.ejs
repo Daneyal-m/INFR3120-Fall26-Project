@@ -6,7 +6,7 @@
         Experiencing a technical issue, network outage, hardware failure, or software crash? 
         Log your technical issue in here so our IT support team can resolve it quickly.
     </p>
-  <a href="/tickets/new" class="btn-hero">Submit Ticket</a>
+  <a href="/tickets/add" class="btn-hero">Submit Ticket</a>
 
 </section>
 
@@ -28,6 +28,8 @@
           <th class="text-center">Category</th> 
           <th class="text-center">Location</th> 
           <th class="text-center">Priority</th> 
+          <!-- ADDED: Actions Header -->
+          <th class="text-center">Actions</th> 
         </tr>
       </thead>
 
@@ -37,11 +39,22 @@
         <% for (let count=0; count<tickets.length; count++) {%>
           <tr>
             <!--prints the ticket info-->
-            <td class="text-center"><%= tickets[count].dateSubmitted %></td> 
+            <td class="text-center"><%= tickets[count].dateSubmitted %></td>  
             <td class="text-center"><%= tickets[count].title %></td> 
             <td class="text-center"><%= tickets[count].category %></td> 
             <td class="text-center"><%= tickets[count].location %></td> 
             <td class="text-center"><%= tickets[count].priority %></td> 
+            
+            <!--edit and delete buttons -->
+            <td class="text-center">
+              <a href="/tickets/edit/<%= tickets[count]._id %>" class="btn btn-primary btn-sm">
+                <i class="fas fa-pencil-alt"></i> Edit
+              </a>
+              <a href="/tickets/delete/<%= tickets[count]._id %>" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this ticket?');">
+                <i class="fas fa-trash-alt"></i> Delete
+              </a>
+            </td>
+
           </tr>
         <% } %>
       </tbody>
