@@ -32,7 +32,7 @@ router.post('/login', async (req, res) => {
     try {
         const { email, password } = req.body;
 
-        if(!email, !password){
+        if(!email || !password){
             return res.status(400).json({message: 'All fields are required'});
         }
 
@@ -51,6 +51,13 @@ router.post('/login', async (req, res) => {
             process.env.JWT_SECRET,
             { expiresIn: '2h' }
         )
+
+        res.cookie('token', token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'lax',
+            maxAge: 2 * 60 * 60 * 1000
+        });
 
         res.json({ token: token, user: { id: user._id, name: user.name, email: user.email } });
     } catch (err) {

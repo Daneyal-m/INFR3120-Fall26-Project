@@ -5,6 +5,7 @@ let mongoose = require('mongoose');
 
 //import ticket model
 let Ticket = require('../models/ticket');
+const authMiddleware = require('../middleware/authMiddleware');
 
 //show the ticket table
 router.get('/', async (req, res, next) => {
@@ -22,7 +23,7 @@ router.get('/', async (req, res, next) => {
 });
 
 //show add form
-router.get('/add', async (req, res, next) => {
+router.get('/add', authMiddleware, async (req, res, next) => {
     try {
         //show add form page
         res.render('Tickets/add', { 
@@ -35,7 +36,7 @@ router.get('/add', async (req, res, next) => {
 });
 
 //save new ticket
-router.post('/add', async (req, res, next) => {
+router.post('/add', authMiddleware, async (req, res, next) => {
     try {
         //create the new ticket
         let newTicket = Ticket({
@@ -57,7 +58,7 @@ router.post('/add', async (req, res, next) => {
 });
 
 //show edit form
-router.get('/edit/:id', async (req, res, next) => {
+router.get('/edit/:id', authMiddleware, async (req, res, next) => {
     try {
         //find the specific ticket using its ID
         const ticket = await Ticket.findById(req.params.id);
@@ -73,7 +74,7 @@ router.get('/edit/:id', async (req, res, next) => {
 });
 
 //save update
-router.post('/edit/:id', async (req, res, next) => {
+router.post('/edit/:id', authMiddleware, async (req, res, next) => {
     try {
         //find ticket ticket by ID and update the new data
         await Ticket.findByIdAndUpdate(req.params.id, {
@@ -91,7 +92,7 @@ router.post('/edit/:id', async (req, res, next) => {
 });
 
 // DELETE TICKET
-router.get('/delete/:id', async (req, res, next) => {
+router.get('/delete/:id', authMiddleware, async (req, res, next) => {
     try {
         //find the ticket id and delete it
         await Ticket.findByIdAndDelete(req.params.id);
