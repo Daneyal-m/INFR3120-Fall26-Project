@@ -5,6 +5,6 @@ import { Edit } from './components/edit/edit';
 
 export const routes: Routes = [
   { path: '', component: Home },
-  { path: 'submit', component: Submit }, // <-- This handles the button
+  { path: 'submit', component: Submit },
   { path: 'edit/:id', component: Edit }
 ];

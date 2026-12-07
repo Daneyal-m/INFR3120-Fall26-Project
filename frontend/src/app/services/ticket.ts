@@ -7,11 +7,7 @@ export class TicketService {
 
   constructor(private http: HttpClient) { }
 
-  getTickets() { 
-    // Revert to the simple GET request. No custom headers.
-    return this.http.get<any[]>(this.apiUrl); 
-  }
-  
+  getTickets() { return this.http.get<any[]>(this.apiUrl); }
   getTicket(id: string) { return this.http.get<any>(`${this.apiUrl}/edit/${id}`); }
   createTicket(ticket: any) { return this.http.post(`${this.apiUrl}/add`, ticket); }
   updateTicket(id: string, ticket: any) { return this.http.put(`${this.apiUrl}/edit/${id}`, ticket); }

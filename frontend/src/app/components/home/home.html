@@ -1,9 +1,5 @@
 <div class="container mt-5">
   <h1>Active Support Tickets</h1>
-  
-  <!-- DEBUG LINE: This will show us how many tickets Angular has -->
-  <h3 style="color: red;">Total Tickets in Angular: {{ tickets.length }}</h3>
-
   <a routerLink="/submit" class="btn btn-primary mb-3">Submit New Ticket</a>
 
   <table class="table table-bordered table-striped">
@@ -17,7 +13,6 @@
       </tr>
     </thead>
     <tbody>
-        <!-- The loop that builds the table -->
         <tr *ngFor="let ticket of tickets">
             <td>{{ ticket.dateSubmitted | date:'shortDate' }}</td>
             <td>{{ ticket.title }}</td>

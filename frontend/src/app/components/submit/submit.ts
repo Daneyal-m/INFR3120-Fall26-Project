@@ -15,20 +15,8 @@ export class Submit {
   constructor(private ticketService: TicketService, private router: Router) {}
 
   onSubmit() {
-    // 1. Send data to the backend
-    fetch('http://localhost:3000/tickets/add', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(this.ticket)
-    })
-    .then(response => {
-      if (response.ok) {
-        // 2. Wait 1 second to guarantee MongoDB saves it, then hard reload
-        setTimeout(() => {
-          window.location.href = 'http://localhost:4200/';
-        }, 1000); 
-      }
-    })
-    .catch(err => console.error("Error saving:", err));
+    this.ticketService.createTicket(this.ticket).subscribe(() => {
+      window.location.href = 'http://localhost:4200/';
+    });
   }
 }
