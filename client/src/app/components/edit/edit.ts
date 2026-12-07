@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { TicketService } from '../../services/ticket';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -8,37 +9,29 @@ import { FormsModule } from '@angular/forms';
   imports: [FormsModule],
   templateUrl: './edit.html'
 })
+
+//hold the ticket data
 export class Edit implements OnInit {
   ticket: any = {};
   
-  constructor(private route: ActivatedRoute) {}
+  constructor(private service: TicketService, private route: ActivatedRoute, private router: Router) {}
 
+  //runs thwn page load and fetch the ticket data from the backend
   ngOnInit() {
     const id = this.route.snapshot.paramMap.get('id');
-    if (id) { 
-      fetch(`http://localhost:3000/tickets/edit/${id}`)
-        .then(response => response.json())
-        .then(data => this.ticket = data);
-    }
+    if (id) { this.service.getTicket(id).subscribe(data => this.ticket = data); }
   }
 
+  //runs when  update ticket, get is and update to the backend
   onSubmit() {
     const id = this.route.snapshot.paramMap.get('id');
     if (id) { 
-      fetch(`http://localhost:3000/tickets/edit/${id}`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(this.ticket)
-      })
-      .then(response => {
-        if (response.ok) {
-          setTimeout(() => {
-            window.location.href = 'http://localhost:4200/';
-          }, 500);
-        }
-      });
+      this.service.updateTicket(id, this.ticket).subscribe(() => {
+        // Wait 500ms, then hard reload the browser
+        setTimeout(() => {
+          window.location.href = 'http://localhost:4200/';
+        }, 500);
+      }); 
     }
   }
 }

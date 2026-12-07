@@ -3,6 +3,7 @@
   <a routerLink="/submit" class="btn btn-primary mb-3">Submit New Ticket</a>
 
 
+  <!--table header-->
   <table class="table table-bordered table-striped">
     <thead>
       <tr>
@@ -14,15 +15,17 @@
       </tr>
     </thead>
     <tbody>
-        <!-- Simple loop, no trackBy -->
+        <!--display the table-->
         <tr *ngFor="let ticket of tickets()">
             <td>{{ ticket.dateSubmitted | date:'shortDate' }}</td>
             <td>{{ ticket.title }}</td>
             <td>{{ ticket.category }}</td>
             <td>{{ ticket.priority }}</td>
             <td>
-                <a [routerLink]="['/edit', ticket._id]" class="btn btn-warning btn-sm">Edit</a>
-                <button (click)="onDelete(ticket._id)" class="btn btn-danger btn-sm ms-2">Delete</button>
+
+              <!--button to delete and edit-->
+              <a [routerLink]="['/edit', ticket._id]" class="btn btn-warning btn-sm">Edit</a>
+              <button (click)="onDelete(ticket._id)" class="btn btn-danger btn-sm ms-2">Delete</button>
             </td>
         </tr>
     </tbody>

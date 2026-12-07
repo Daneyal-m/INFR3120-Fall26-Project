@@ -1,3 +1,4 @@
+//import angular
 import { Component, OnInit, signal } from '@angular/core';
 import { TicketService } from '../../services/ticket';
 import { CommonModule } from '@angular/common';
@@ -9,16 +10,19 @@ import { RouterModule } from '@angular/router';
   imports: [CommonModule, RouterModule],
   templateUrl: './home.html'
 })
+
+//signal to hold ticket
 export class Home implements OnInit {
-  // a signal tells Angular to redraw the table when the data changes
   tickets = signal<any[]>([]);
 
   constructor(private ticketService: TicketService) { }
 
+  //run when page load
   ngOnInit() {
     this.loadTickets();
   }
 
+  //fetched data form backend
   loadTickets() {
     this.ticketService.getTickets().subscribe({
       next: (data) => this.tickets.set(data),
@@ -26,6 +30,7 @@ export class Home implements OnInit {
     });
   }
 
+  //delete ticket
   onDelete(id: string) {
     if (confirm('Are you sure?')) {
       this.ticketService.deleteTicket(id).subscribe(() => this.loadTickets());

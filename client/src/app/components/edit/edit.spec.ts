@@ -9,16 +9,20 @@ import { FormsModule } from '@angular/forms';
   imports: [FormsModule],
   templateUrl: './edit.html'
 })
+
+//create an empty object to hold ticket
 export class Edit implements OnInit {
   ticket: any = {};
   
   constructor(private service: TicketService, private route: ActivatedRoute, private router: Router) {}
 
+  //runs when page load, and get a ticket id
   ngOnInit() {
     const id = this.route.snapshot.paramMap.get('id');
     if (id) { this.service.getTicket(id).subscribe(data => this.ticket = data); }
   }
 
+  //runs when doing update ticket, and get id 
   onSubmit() {
     const id = this.route.snapshot.paramMap.get('id');
     if (id) { 

@@ -7,6 +7,7 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
+//signal holding the app title
 export class App {
   protected readonly title = signal('frontend');
 }
