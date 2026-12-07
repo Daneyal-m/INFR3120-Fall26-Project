@@ -19,8 +19,7 @@ if (process.env.CLIENT_URL) {
   allowedOrigins.push(process.env.CLIENT_URL);
 }
 app.use(cors({
-  origin: allowedOrigins,
-  credentials: true,
+  origin: allowedOrigins
 }));
 
 

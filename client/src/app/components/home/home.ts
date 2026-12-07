@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { TicketService } from '../../services/ticket';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
@@ -10,25 +10,25 @@ import { RouterModule } from '@angular/router';
   templateUrl: './home.html'
 })
 export class Home implements OnInit {
-  tickets: any[] = [];
-  
+  // a signal tells Angular to redraw the table when the data changes
+  tickets = signal<any[]>([]);
+
   constructor(private ticketService: TicketService) { }
 
-  ngOnInit() { 
-    this.loadTickets(); 
+  ngOnInit() {
+    this.loadTickets();
   }
 
   loadTickets() {
-    this.ticketService.getTickets().subscribe(data => {
-      this.tickets = data;
+    this.ticketService.getTickets().subscribe({
+      next: (data) => this.tickets.set(data),
+      error: (err) => console.error('HTTP Error:', err)
     });
   }
 
   onDelete(id: string) {
     if (confirm('Are you sure?')) {
-      this.ticketService.deleteTicket(id).subscribe(() => {
-        window.location.href = 'http://localhost:4200/';
-      });
+      this.ticketService.deleteTicket(id).subscribe(() => this.loadTickets());
     }
   }
 }
