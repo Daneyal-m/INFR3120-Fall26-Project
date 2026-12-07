@@ -1,0 +1,26 @@
+<div class="container mt-5">
+  <h1>Submit Ticket</h1>
+  <form (ngSubmit)="onSubmit()">
+    <div class="form-group mb-3">
+      <label>Title</label>
+      <input type="text" class="form-control" [(ngModel)]="ticket.title" name="title" required>
+    </div>
+    <div class="form-group mb-3">
+      <label>Category</label>
+      <input type="text" class="form-control" [(ngModel)]="ticket.category" name="category" required>
+    </div>
+    <div class="form-group mb-3">
+      <label>Location</label>
+      <input type="text" class="form-control" [(ngModel)]="ticket.location" name="location" required>
+    </div>
+    <div class="form-group mb-3">
+      <label>Priority</label>
+      <input type="text" class="form-control" [(ngModel)]="ticket.priority" name="priority" required>
+    </div>
+    <div class="form-group mb-3">
+      <label>Description</label>
+      <textarea class="form-control" [(ngModel)]="ticket.description" name="description" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+</div>
