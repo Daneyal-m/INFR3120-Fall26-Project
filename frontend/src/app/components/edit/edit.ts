@@ -23,7 +23,10 @@ export class Edit implements OnInit {
     const id = this.route.snapshot.paramMap.get('id');
     if (id) { 
       this.service.updateTicket(id, this.ticket).subscribe(() => {
-        window.location.href = 'http://localhost:4200/';
+        // Wait 500ms, then hard reload the browser
+        setTimeout(() => {
+          window.location.href = 'http://localhost:4200/';
+        }, 500);
       }); 
     }
   }

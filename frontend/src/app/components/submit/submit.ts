@@ -16,7 +16,10 @@ export class Submit {
 
   onSubmit() {
     this.ticketService.createTicket(this.ticket).subscribe(() => {
-      window.location.href = 'http://localhost:4200/';
+      // Wait 500ms to make sure MongoDB saves, then hard reload the browser
+      setTimeout(() => {
+        window.location.href = 'http://localhost:4200/';
+      }, 500); 
     });
   }
 }

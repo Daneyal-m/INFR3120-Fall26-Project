@@ -14,7 +14,9 @@ export class Home implements OnInit {
   
   constructor(private ticketService: TicketService) { }
 
-  ngOnInit() { this.loadTickets(); }
+  ngOnInit() { 
+    this.loadTickets(); 
+  }
 
   loadTickets() {
     this.ticketService.getTickets().subscribe(data => {
@@ -24,7 +26,9 @@ export class Home implements OnInit {
 
   onDelete(id: string) {
     if (confirm('Are you sure?')) {
-      this.ticketService.deleteTicket(id).subscribe(() => this.loadTickets());
+      this.ticketService.deleteTicket(id).subscribe(() => {
+        window.location.href = 'http://localhost:4200/';
+      });
     }
   }
 }

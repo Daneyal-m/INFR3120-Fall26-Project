@@ -2,6 +2,9 @@
   <h1>Active Support Tickets</h1>
   <a routerLink="/submit" class="btn btn-primary mb-3">Submit New Ticket</a>
 
+  <!-- DEBUG: Check if the array has data -->
+  <h3 style="color: red;">Total Tickets: {{ tickets.length }}</h3>
+
   <table class="table table-bordered table-striped">
     <thead>
       <tr>
@@ -13,6 +16,7 @@
       </tr>
     </thead>
     <tbody>
+        <!-- Simple loop, no trackBy -->
         <tr *ngFor="let ticket of tickets">
             <td>{{ ticket.dateSubmitted | date:'shortDate' }}</td>
             <td>{{ ticket.title }}</td>
