@@ -10,22 +10,15 @@ import { RouterOutlet, RouterLink } from '@angular/router';
 export class App {
   protected readonly title = signal('client');
 
+  isLoggedIn(): boolean {
+    return !!localStorage.getItem('token');
+  }
 
-isLoggedIn(): boolean {
-  return !!localStorage.getItem('token');
-}
-
-logout(): void {
-  fetch('https://infr3120-fall26-project-bp46.onrender.com/api/auth/logout', {
-    method: 'GET',
-    credentials: 'include'
-  })
-  .finally(() => {
+  logout(): void {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
-    window.location.href = '/';
-  });
 
-}
- 
+    window.location.href =
+      'https://infr3120-fall26-project-bp46.onrender.com/api/auth/logout';
   }
+}
