@@ -7,8 +7,8 @@
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #f4f7fb;
-    color: #263445;
+    background-color: #f1f5f9;
+    color: #1e293b;
     line-height: 1.6;
 }
 
@@ -20,13 +20,37 @@ body {
     padding: 15px 8%;
     background-color: #ffffff;
     border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.site-header .logo {
+    object-fit: contain;
 }
 
 /* This will control FixIT name beside the logo */
 .site-header h1 {
     margin: 0;
-    color: #2563eb;
+    color: #1d4ed8;
     font-size: 28px;
+    font-weight: 700;
+}
+
+.site-header nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-left: auto;
+}
+
+.site-header nav a {
+    color: #334155;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.site-header nav a:hover {
+    color: #2563eb;
 }
 
 /* This will keep the main content in the middle of the page */
@@ -38,17 +62,25 @@ body {
 
 /* This will control the welcome page */
 .hero {
-    margin: 40px auto;
-    padding: 65px 30px;
+    margin: 45px auto;
+    padding: 75px 30px;
     text-align: center;
-    background-color: #eaf2ff;
-    border-radius: 14px;
+    background: linear-gradient(135deg, #dbeafe, #eff6ff);
+    border: 1px solid #dbeafe;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.07);
+}
+
+.hero h2 {
+    color: #1e3a8a;
+    font-size: 34px;
+    margin-bottom: 15px;
 }
 
 /* This will control the text that is below the heading */
 .hero p {
-    max-width: 700px;
-    margin: 0 auto 25px;
+    max-width: 720px;
+    margin: 0 auto 28px;
     color: #475569;
     font-size: 17px;
 }
@@ -56,35 +88,37 @@ body {
 /* This will control the Submit Ticket button */
 .btn-hero {
     display: inline-block;
-    padding: 13px 28px;
+    padding: 14px 30px;
     background-color: #2563eb;
     color: #ffffff;
     text-decoration: none;
-    border-radius: 7px;
+    border-radius: 8px;
     font-weight: bold;
-    transition: background-color 0.2s;
+    transition: background-color 0.2s, transform 0.2s;
 }
 
 /* It changes the button colour when the mouse is on it */
 .btn-hero:hover {
     background-color: #1d4ed8;
+    transform: translateY(-2px);
 }
 
 /* This will control the ticket dashboard page */
 .ticket-dashboard {
     margin: 40px auto;
-    padding: 25px;
+    padding: 30px;
     background-color: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
 }
 
 /* This will control the active support ticket heading */
 .ticket-dashboard h3 {
     margin-top: 0;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
     color: #1e3a8a;
-    font-size: 24px;
+    font-size: 25px;
 }
 
 /* This will control the ticket table */
@@ -96,34 +130,41 @@ body {
 
 /* This will control the table headings */
 .ticket-dashboard th {
-    padding: 14px;
-    background-color: #2563eb;
+    padding: 15px 12px;
+    background-color: #1e40af;
     color: #ffffff;
     text-align: center;
+    font-size: 14px;
 }
 
 /* This will control the ticket information */
 .ticket-dashboard td {
-    padding: 13px;
+    padding: 14px 12px;
     border-bottom: 1px solid #e2e8f0;
     text-align: center;
+    font-size: 14px;
 }
 
 /* This will change the row colour when the mouse is on it */
+.ticket-dashboard tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
 .ticket-dashboard tbody tr:hover {
-    background-color: #f1f5f9;
+    background-color: #eff6ff;
 }
 
 /* This will control the submit button */
 .btn-primary {
-    padding: 12px 24px;
+    padding: 11px 20px;
     border: none;
-    border-radius: 6px;
+    border-radius: 7px;
     background-color: #2563eb;
     color: #ffffff;
-    font-size: 15px;
-    font-weight: bold;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.2s;
 }
 
 /* This will change the button colour when the mouse is over it */
@@ -131,13 +172,80 @@ body {
     background-color: #1d4ed8;
 }
 
+.btn-danger {
+    display: inline-block;
+    padding: 9px 13px;
+    background-color: #dc2626;
+    color: #ffffff;
+    border-radius: 6px;
+    text-decoration: none;
+}
 
+.btn-danger:hover {
+    background-color: #b91c1c;
+}
 
+.btn-sm {
+    font-size: 13px;
+    padding: 8px 12px;
+}
+
+/* This is for the forms */
+.form,
+.auth-box {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #bfdbfe;
+    border-color: #2563eb;
+}
+
+/* This is for the footer */
+footer {
+    margin-top: 50px;
+    padding: 22px;
+    background-color: #1e293b;
+    color: #ffffff;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
+}
 
 /* This will make the website fit in smaller screens */
 @media  (max-width: 768px) {
+    .site-header {
+        padding: 12px 5%;
+        flex-wrap: wrap;
+    }
+
+    .site-header nav {
+        gap: 14px;
+    }
+
     .hero {
-        padding: 40px 20px;
+        padding: 45px 20px;
     }
 
     .hero h2 {
@@ -149,26 +257,22 @@ body {
     }
 
     .ticket-dashboard {
-        padding: 15px;
+        padding: 18px;
         overflow-x: auto;
     }
 
     .ticket-dashboard table {
-        min-width: 600px;
+        min-width: 650px;
     }
 
-    .form {
-        padding: 20px;
-    }
-
-    .site-header {
-        padding: 12px 5%;
+    .form,
+    .auth-box {
+        padding: 22px;
     }
 }
-
-/* This will make the website fit in very small phone screens */
+    
+/* This is for small phone screens*/
 @media (max-width: 480px) {
-
     .site-header .logo {
         width: 50px;
         height: 50px;
@@ -178,7 +282,16 @@ body {
         font-size: 23px;
     }
 
+    .site-header nav {
+        width: 100%;
+        margin-left: 0;
+    }
+
     .hero h2 {
         font-size:23px;
+    }
+
+    .ticket-dashboard h3 {
+        font-size: 21px;
     }
 }
