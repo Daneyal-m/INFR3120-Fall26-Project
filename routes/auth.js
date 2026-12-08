@@ -53,11 +53,12 @@ router.post('/login', async (req, res) => {
         )
 
         res.cookie('token', token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: 'lax',
-            maxAge: 2 * 60 * 60 * 1000
-        });
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+    maxAge: 2 * 60 * 60 * 1000,
+    path: '/'
+});
 
         res.json({ token: token, user: { id: user._id, name: user.name, email: user.email } });
     } catch (err) {
@@ -69,12 +70,11 @@ router.get('/logout', (req, res) => {
     res.clearCookie('token', {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax',
+        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
         path: '/'
     });
-    
-    res.redirect('/');
 
+    res.redirect('/');
 });
 
 module.exports = router;
