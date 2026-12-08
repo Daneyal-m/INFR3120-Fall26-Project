@@ -1,2 +1,15 @@
-<!--content loads-->
-<router-outlet></router-outlet>
+<nav class="navbar">
+    <a routerLink="/" class="brand">FixIT</a>
+
+      <div class="nav-links">
+    @if (isLoggedIn()) {
+      <a routerLink="/">Home</a>
+      <button type="button" (click)="logout()">Logout</button>
+    } @else {
+      <a routerLink="/login">Login</a>
+      <a routerLink="/register">Register</a>
+    }
+  </div>
+</nav>
+
+<router-outlet />

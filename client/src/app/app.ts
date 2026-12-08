@@ -1,13 +1,23 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, RouterLink } from '@angular/router';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLink],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-//signal holding the app title
 export class App {
-  protected readonly title = signal('frontend');
+  protected readonly title = signal('client');
+
+
+isLoggedIn(): boolean {
+  return !!localStorage.getItem('token');
+}
+
+logout(): void {
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
+  window.location.href = '/login';
+  }
 }

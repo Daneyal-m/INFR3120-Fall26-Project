@@ -13,6 +13,10 @@ export class Account {
   }
 
   login(email: string, password: string) {
-    return this.http.post<{ token: string; user: any }>(`${this.url}/login`, { email, password });
-  }
+    return this.http.post<{ token: string; user: any }>(
+      `${this.url}/login`,
+      { email, password },
+      { withCredentials: true }
+    );
+   }
 }

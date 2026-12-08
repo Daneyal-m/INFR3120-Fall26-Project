@@ -1,65 +1,105 @@
-//import ticket and express
+//import express to handle routing
 let express = require('express');
 let router = express.Router();
+let mongoose = require('mongoose');
+
+//import ticket model
 let Ticket = require('../models/ticket');
+const authMiddleware = require('../middleware/authMiddleware');
 
-//login protection middleware
-const authMiddleware = require('../middleware/auth');
-
-//READ: Get all tickets (Sends JSON, not HTML)
-router.get('/', async (req, res) => {
+//show the ticket table
+router.get('/', async (req, res, next) => {
     try {
+        //get all tickets from the database
         const TicketList = await Ticket.find();
-        res.json(TicketList); // Angular will use this data
-    } catch (err) {
-        res.status(500).json({ error: 'Error on Server' });
-    }
-});
-
-//CREATE: Save new ticket
-router.post('/add', async (req, res) => {
-    try {
-        let newTicket = Ticket({
-            title: req.body.title,
-            category: req.body.category,
-            location: req.body.location,
-            priority: req.body.priority,
-            description: req.body.description
+        res.render('Tickets/list', {
+            title: 'Tickets',
+            TicketList: TicketList
         });
-        const savedTicket = await newTicket.save();
-        res.status(201).json(savedTicket); // Sends the saved ticket back
-    } catch (err) {
-        res.status(400).json({ error: 'Error creating ticket' });
+    } catch (err) { //catch error
+        console.log(err);
+        res.render('Tickets/list', { title: 'Tickets', error: 'Error on Server' });
     }
 });
 
-//SHOW EDIT FORM
-router.get('/edit/:id', async (req, res) => {
+//show add form
+router.get('/add', authMiddleware, async (req, res, next) => {
     try {
+        //show add form page
+        res.render('Tickets/add', { 
+            title: 'Add Ticket'
+        });
+    } catch (err) {
+        console.error(err);
+        res.render('Tickets/list', { title: 'Tickets', error: 'Error on Server' });
+    }
+});
+
+//save new ticket
+router.post('/add', authMiddleware, async (req, res, next) => {
+    try {
+        //create the new ticket
+        let newTicket = Ticket({
+            "title": req.body.title,
+            "category": req.body.category,
+            "location": req.body.location,
+            "priority": req.body.priority,
+            "description": req.body.description
+        });
+
+        //save the ticket
+        Ticket.create(newTicket).then(() => {
+            res.redirect('/');
+        });
+    } catch (err) {
+        console.error(err);
+        res.render('Tickets/list', { title: 'Tickets', error: 'Error on Server' });
+    }
+});
+
+//show edit form
+router.get('/edit/:id', authMiddleware, async (req, res, next) => {
+    try {
+        //find the specific ticket using its ID
         const ticket = await Ticket.findById(req.params.id);
-        res.json(ticket); // Sends the ticket data
-    } catch (err) {
-        res.status(500).json({ error: 'Error on Server' });
+        //show edit page and include the ticket data
+        res.render('Tickets/edit', {
+            title: 'Edit Ticket',
+            Ticket: ticket
+        });
+    } catch (err) { //error
+        console.error(err);
+        res.redirect('/tickets');
     }
 });
 
-//UPDATE: Save update (add authMiddleware)
-router.put('/edit/:id', authMiddleware, async (req, res) => { // NOTE: Use PUT for Angular updates
+//save update
+router.post('/edit/:id', authMiddleware, async (req, res, next) => {
     try {
-        await Ticket.findByIdAndUpdate(req.params.id, req.body);
-        res.json({ message: 'Ticket updated' });
-    } catch (err) {
-        res.status(400).json({ error: 'Error updating ticket' });
+        //find ticket ticket by ID and update the new data
+        await Ticket.findByIdAndUpdate(req.params.id, {
+            "title": req.body.title,
+            "category": req.body.category,
+            "location": req.body.location,
+            "priority": req.body.priority,
+            "description": req.body.description
+        });
+        res.redirect('/');
+    } catch (err) { //error
+        console.error(err);
+        res.redirect('/tickets');
     }
 });
 
-//DELETE: Delete ticket (add authMiddleware)
-router.delete('/delete/:id', authMiddleware, async (req, res) => { // NOTE: Use DELETE for Angular
+// DELETE TICKET
+router.get('/delete/:id', authMiddleware, async (req, res, next) => {
     try {
+        //find the ticket id and delete it
         await Ticket.findByIdAndDelete(req.params.id);
-        res.json({ message: 'Ticket deleted' });
+        res.redirect('/');
     } catch (err) {
-        res.status(500).json({ error: 'Error deleting ticket' });
+        console.error(err);
+        res.redirect('/tickets');
     }
 });
 
