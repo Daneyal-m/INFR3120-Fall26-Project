@@ -25,7 +25,7 @@ export class Login {
       next: (res) => {
         localStorage.setItem('token', res.token);
         localStorage.setItem('user', JSON.stringify(res.user));
-        this.router.navigate(['/']);
+        window.location.href = 'https://infr3120-fall26-project-bp46.onrender.com/';
       },
       error: (err) => this.errorMessage.set(err.error?.message || 'Login failed.')
     });
