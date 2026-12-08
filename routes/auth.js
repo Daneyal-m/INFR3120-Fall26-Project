@@ -73,7 +73,7 @@ router.get('/logout', (req, res) => {
         path: '/'
     });
     
-    res.redirect('http://localhost:4200/login?logout=true');
+    res.redirect('https://infr3120-fall26-project-bp46.onrender.com/login?logout=true');
 
 });
 
