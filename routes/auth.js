@@ -74,7 +74,8 @@ router.get('/logout', (req, res) => {
         path: '/'
     });
 
-    res.redirect('/');
+    res.redirect('https://fixit-frontend-80mn.onrender.com/login');
 });
 
 module.exports = router;
+
