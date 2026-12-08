@@ -33,7 +33,20 @@ export class Home implements OnInit {
   //delete ticket
   onDelete(id: string) {
     if (confirm('Are you sure?')) {
-      this.ticketService.deleteTicket(id).subscribe(() => this.loadTickets());
+      this.ticketService.deleteTicket(id).subscribe({
+        next: () => {
+          // If successful (user is logged in), reload the page
+          window.location.href = 'http://localhost:4200/';
+        },
+        error: (err) => {
+          // If blocked (401), show a popup
+          if (err.status === 401) {
+            alert("You must be logged in to delete a ticket!");
+          } else {
+            alert("An error occurred while deleting.");
+          }
+        }
+      });
     }
   }
 }

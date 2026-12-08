@@ -22,15 +22,22 @@ export class Edit implements OnInit {
     if (id) { this.service.getTicket(id).subscribe(data => this.ticket = data); }
   }
 
-  //runs when  update ticket, get is and update to the backend
   onSubmit() {
     const id = this.route.snapshot.paramMap.get('id');
     if (id) { 
-      this.service.updateTicket(id, this.ticket).subscribe(() => {
-        // Wait 500ms, then hard reload the browser
-        setTimeout(() => {
+      this.service.updateTicket(id, this.ticket).subscribe({
+        next: () => {
+          // If successful, reload the page to go back home
           window.location.href = 'http://localhost:4200/';
-        }, 500);
+        },
+        error: (err) => {
+          // If blocked by the backend middleware (401), show a popup
+          if (err.status === 401) {
+            alert("You must be logged in to edit a ticket!");
+          } else {
+            alert("An error occurred while updating.");
+          }
+        }
       }); 
     }
   }

@@ -1,8 +1,12 @@
+//import ticket and express
 let express = require('express');
 let router = express.Router();
 let Ticket = require('../models/ticket');
 
-// 1. READ: Get all tickets (Sends JSON, not HTML)
+//login protection middleware
+const authMiddleware = require('../middleware/auth');
+
+//READ: Get all tickets (Sends JSON, not HTML)
 router.get('/', async (req, res) => {
     try {
         const TicketList = await Ticket.find();
@@ -12,12 +16,7 @@ router.get('/', async (req, res) => {
     }
 });
 
-// 2. SHOW ADD FORM (Not needed in Angular, but keep if you want)
-router.get('/add', (req, res) => {
-    res.json({ message: "This is handled by Angular" });
-});
-
-// 3. CREATE: Save new ticket
+//CREATE: Save new ticket
 router.post('/add', async (req, res) => {
     try {
         let newTicket = Ticket({
@@ -34,7 +33,7 @@ router.post('/add', async (req, res) => {
     }
 });
 
-// 4. SHOW EDIT FORM (Get one ticket)
+//SHOW EDIT FORM
 router.get('/edit/:id', async (req, res) => {
     try {
         const ticket = await Ticket.findById(req.params.id);
@@ -44,8 +43,8 @@ router.get('/edit/:id', async (req, res) => {
     }
 });
 
-// 5. UPDATE: Save update
-router.put('/edit/:id', async (req, res) => { // NOTE: Use PUT for Angular updates
+//UPDATE: Save update (add authMiddleware)
+router.put('/edit/:id', authMiddleware, async (req, res) => { // NOTE: Use PUT for Angular updates
     try {
         await Ticket.findByIdAndUpdate(req.params.id, req.body);
         res.json({ message: 'Ticket updated' });
@@ -54,8 +53,8 @@ router.put('/edit/:id', async (req, res) => { // NOTE: Use PUT for Angular updat
     }
 });
 
-// 6. DELETE: Delete ticket
-router.delete('/delete/:id', async (req, res) => { // NOTE: Use DELETE for Angular
+//DELETE: Delete ticket (add authMiddleware)
+router.delete('/delete/:id', authMiddleware, async (req, res) => { // NOTE: Use DELETE for Angular
     try {
         await Ticket.findByIdAndDelete(req.params.id);
         res.json({ message: 'Ticket deleted' });
