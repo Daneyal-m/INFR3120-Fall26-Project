@@ -25,7 +25,7 @@ export class Login {
       next: (res) => {
         localStorage.setItem('token', res.token);
         localStorage.setItem('user', JSON.stringify(res.user));
-        window.location.href = 'http://localhost:3000/';
+        this.router.navigate(['/']);
       },
       error: (err) => this.errorMessage.set(err.error?.message || 'Login failed.')
     });

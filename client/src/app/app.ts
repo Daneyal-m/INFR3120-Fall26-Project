@@ -16,8 +16,16 @@ isLoggedIn(): boolean {
 }
 
 logout(): void {
-  localStorage.removeItem('token');
-  localStorage.removeItem('user');
-  window.location.href = '/login';
-  }
+  fetch('https://infr3120-fall26-project-bp46.onrender.com/api/auth/logout', {
+    method: 'GET',
+    credentials: 'include'
+  })
+  .finally(() => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    window.location.href = '/';
+  });
+
 }
+ 
+  }

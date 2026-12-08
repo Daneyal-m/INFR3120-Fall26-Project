@@ -1,3 +1,3 @@
 export const environment = {
-  apiUrl: 'http://localhost:3000/api'
+  apiUrl: 'https://infr3120-fall26-project-bp46.onrender.com/api'
 };
